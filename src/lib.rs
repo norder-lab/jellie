@@ -4,6 +4,8 @@ use serde_json::error::Category;
 use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, Write};
 
+use std::fmt;
+
 #[derive(Debug)]
 pub enum Error {
     CreateFile,
@@ -14,6 +16,22 @@ pub enum Error {
     SerdeEof,
     Writeln,
 }
+
+impl fmt::Display for Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Error::CreateFile  => write!(f, "failed to create file"),
+            Error::ReadFile    => write!(f, "failed to read file"),
+            Error::SerdeIo     => write!(f, "serde I/O error"),
+            Error::SerdeSyntax => write!(f, "JSON syntax error"),
+            Error::SerdeData   => write!(f, "JSON data error"),
+            Error::SerdeEof    => write!(f, "unexpected EOF while parsing JSON"),
+            Error::Writeln     => write!(f, "failed to write newline"),
+        }
+    }
+}
+
+impl std::error::Error for Error {}
 
 pub struct JsonlFile {
     path: String,
