@@ -135,7 +135,7 @@ impl JsonlFile {
 mod tests {
     use super::*;
 
-    #[derive(Serialize, Deserialize, Debug)]
+    #[derive(Serialize, Deserialize, Debug, PartialEq, Clone)]
     struct Test {
         name: String,
         age: u32,
@@ -157,16 +157,15 @@ mod tests {
             age: 18,
         });
 
-        let fileA: JsonlFile = JsonlFile::new("./testA.jsonl");
+        let file = JsonlFile::new("data.jsonl");
+        file.write(&data).unwrap();
+        assert_eq!(file.get::<Test>().unwrap(), data);
 
-        fileA.write(&data);
+        file.add(&data).unwrap();
 
-        fileA.add(&data);
+        let mut expected = data.clone();
+        expected.extend(data);
+        assert_eq!(file.get::<Test>().unwrap(), expected);
 
-        let items: Vec<Test> = fileA.get().unwrap();
-
-        let fileB: JsonlFile = JsonlFile::new("./testB.jsonl");
-
-        fileB.write(&items);
     }
 }
