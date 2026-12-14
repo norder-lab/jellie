@@ -115,9 +115,57 @@ impl JsonlFile {
 mod tests {
     use super::*;
 
+    #[derive(Serialize, Deserialize, Debug)]
+    struct Test {
+        name: String,
+        age: u32,
+    }
+
     #[test]
     fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
+        let mut data: Vec<Test> = Vec::new();
+        data.push(Test {
+            name: "john".to_string(),
+            age: 54,
+        });
+        data.push(Test {
+            name: "john".to_string(),
+            age: 32,
+        });
+        data.push(Test {
+            name: "hanako".to_string(),
+            age: 18,
+        });
+
+        let fileA: JsonlFile = JsonlFile::new("./testA.jsonl");
+
+        fileA.write(data);
+
+
+        let mut data: Vec<Test> = Vec::new();
+        data.push(Test {
+            name: "john_add".to_string(),
+            age: 54,
+        });
+        data.push(Test {
+            name: "john_add".to_string(),
+            age: 32,
+        });
+        data.push(Test {
+            name: "hanako_add".to_string(),
+            age: 18,
+        });
+
+        fileA.add(data);
+
+        let d: Vec<Test> = fileA.get().unwrap();
+
+        let fileB: JsonlFile = JsonlFile::new("./testB.jsonl");
+
+        fileB.write(d);
+
+
+        // let result = add(2, 2);
+        // assert_eq!(result, 4);
     }
 }
