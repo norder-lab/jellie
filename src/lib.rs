@@ -1,5 +1,18 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
+use serde::{Deserialize, Serialize};
+use serde::de::DeserializeOwned;
+use serde_json::error::Category;
+use std::fs::{File, OpenOptions};
+use std::io::{BufRead, BufReader, BufWriter, Write};
+
+#[derive(Debug)]
+pub enum Error {
+    CreateFile,
+    ReadFile,
+    SerdeIo,
+    SerdeSyntax,
+    SerdeData,
+    SerdeEof,
+    Writeln,
 }
 
 #[cfg(test)]
