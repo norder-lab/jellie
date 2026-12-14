@@ -48,6 +48,7 @@ impl JsonlFile {
                 return Err(Error::Writeln)
             };
         }
+        writer.flush();
         Ok(())
     }
 
@@ -72,6 +73,7 @@ impl JsonlFile {
                 return Err(Error::Writeln)
             };
         }
+        writer.flush();
         Ok(())
     }
 
@@ -163,9 +165,5 @@ mod tests {
         let fileB: JsonlFile = JsonlFile::new("./testB.jsonl");
 
         fileB.write(d);
-
-
-        // let result = add(2, 2);
-        // assert_eq!(result, 4);
     }
 }
