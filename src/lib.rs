@@ -27,7 +27,7 @@ impl JsonlFile {
         }
     }
 
-    pub fn add<T: Serialize>(&self, items: Vec<T>) -> Result<(), Error> {
+    pub fn add<T: Serialize>(&self, items: &[T]) -> Result<(), Error> {
         let file = match OpenOptions::new().create(true).append(true).open(&self.path) {
             Err(why) => return Err(Error::ReadFile),
             Ok(file) => file,
@@ -52,7 +52,7 @@ impl JsonlFile {
         Ok(())
     }
 
-    pub fn write<T: Serialize>(&self, items: Vec<T>) -> Result<(), Error> {
+    pub fn write<T: Serialize>(&self, items: &[T]) -> Result<(), Error> {
         let file = match File::create(&self.path) {
             Err(why) => return Err(Error::CreateFile),
             Ok(file) => file,
@@ -141,29 +141,14 @@ mod tests {
 
         let fileA: JsonlFile = JsonlFile::new("./testA.jsonl");
 
-        fileA.write(data);
+        fileA.write(&data);
 
+        fileA.add(&data);
 
-        let mut data: Vec<Test> = Vec::new();
-        data.push(Test {
-            name: "john_add".to_string(),
-            age: 54,
-        });
-        data.push(Test {
-            name: "john_add".to_string(),
-            age: 32,
-        });
-        data.push(Test {
-            name: "hanako_add".to_string(),
-            age: 18,
-        });
-
-        fileA.add(data);
-
-        let d: Vec<Test> = fileA.get().unwrap();
+        let items: Vec<Test> = fileA.get().unwrap();
 
         let fileB: JsonlFile = JsonlFile::new("./testB.jsonl");
 
-        fileB.write(d);
+        fileB.write(&items);
     }
 }
